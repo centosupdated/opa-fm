@@ -1,0 +1,24 @@
+From d12979a8ed6e508a9c33972561a80c3af9cb6ae8 Mon Sep 17 00:00:00 2001
+From: Brendan Cunningham <brendan.cunningham@intel.com>
+Date: Thu, 24 Sep 2015 15:34:41 -0400
+Subject: [PATCH 2/2] Revert "Add script for building (S)RPMs"
+
+This reverts commit 3117bba5cf249fd9e721d7273b645fa7f49ca076.
+---
+ build_rpms.bash | 4 ----
+ 1 file changed, 4 deletions(-)
+ delete mode 100755 build_rpms.bash
+
+diff --git a/build_rpms.bash b/build_rpms.bash
+deleted file mode 100755
+index 1bfc2bf..0000000
+--- a/build_rpms.bash
++++ /dev/null
+@@ -1,4 +0,0 @@
+-#!/bin/bash
+-mkdir -p $HOME/rpmbuild/{SOURCES,RPMS,SRPMS}
+-tar czf $HOME/rpmbuild/SOURCES/opa-fm.tar.gz --exclude-vcs .
+-rpmbuild -ba ./opafm.spec
+-- 
+1.8.3.1
+
