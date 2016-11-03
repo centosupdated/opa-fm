@@ -1,6 +1,8 @@
+%global Intel_Release 145
+
 Name: opa-fm
-Version: 10.0.0.0
-Release: 444%{?dist}
+Version: 10.1.0.0
+Release: %{Intel_Release}%{?dist}
 Summary: Intel Omni-Path Fabric Management Software
 
 Group: System Environment/Daemons
@@ -9,22 +11,22 @@ Url: https://github.com/01org/opa-fm
 # tarball created by:
 # git clone https://github.com/01org/opa-fm.git
 # cd opa-fm
-# git archive --format=tar --prefix=opa-fm/ 5f4087aabb5d03c42738b320af0fc60e9df4d1f7 | xz > opa-fm.tar.xz
-Source0: %{name}.tar.xz
+# git archive --format=tar --prefix=opa-fm-%{version}-%{Intel_Release}/ \
+# 78e4916cc1928689d74f5da9c3047c6cafe24218 | xz > opa-fm-%{version}-%{Intel_Release}.tar.xz
+Source0: %{name}-%{version}-%{Intel_Release}.tar.xz
 
 Patch0001: 0001-opafmd-larger-array-to-hold-program-path.patch
-# bz1262327 needs Patch0002 and Patch0003
+# bz1262327 needs Patch0002
 Patch0002: 0001-Fix-well-known-tempfile-issue-in-script.patch
-Patch0003: 0002-Revert-Add-script-for-building-S-RPMs.patch
 
-#BuildRequires: libibverbs-devel >= 1.1-1, libibumad-devel, libibmad-devel
 BuildRequires: autoconf
 BuildRequires: systemd
 BuildRequires: zlib-devel, openssl-devel, expat-devel
-BuildRequires: libibmad-devel, libibverbs-devel
+BuildRequires: libibmad-devel, libibverbs-devel >= 1.2.0
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
+Requires: libhfi1
 ExclusiveArch: x86_64
 
 %description
@@ -33,10 +35,9 @@ includes: the Subnet Manager, Baseboard Manager, Performance Manager,
 Fabric Executive, and some fabric management tools.
 
 %prep
-%setup -q -n %{name}
+%setup -q -n %{name}-%{version}-%{Intel_Release}
 %patch0001 -p1
 %patch0002 -p1
-%patch0003 -p1
 
 # Make it possible to override hardcoded compiler flags
 sed -i -r -e 's/(release_C(C)?OPT_Flags\s*)=/\1?=/' Makerules/Target.LINUX.GNU.*
@@ -58,8 +59,10 @@ cd Esm
 ./fmbuild -V %{version}.%{release}
 
 %install
-install -D -m 755 stage.rpm/opafm.service %{buildroot}/%{_unitdir}/opafm.service
-install -D -m 755 stage.rpm/opafmctrl.sh %{buildroot}/usr/lib/opa-fm/bin/opafmctrl.sh
+%global fm_mans opafmcmd.8 opafmcmdall.8
+
+install -D -m 644 stage.rpm/opafm.service %{buildroot}/%{_unitdir}/opafm.service
+install -D -m 755 stage.rpm/opafmctrl %{buildroot}/usr/lib/opa-fm/bin/opafmctrl
 install -D -m 755 stage.rpm/opafmd %{buildroot}/usr/lib/opa-fm/bin/opafmd
 
 install -D -m 644 stage.rpm/opafm.xml %{buildroot}%{_sysconfdir}/sysconfig/opafm.xml
@@ -87,8 +90,13 @@ install -D stage.rpm/opaxmlextract %{buildroot}/usr/lib/opa-fm/etc/opaxmlextract
 install -D stage.rpm/opaxmlfilter %{buildroot}/usr/lib/opa-fm/etc/opaxmlfilter
 
 mkdir -p %{buildroot}%{_sbindir}
+mkdir -p %{buildroot}%{_mandir}/man8
 ln -s /usr/lib/opa-fm/bin/fm_cmd %{buildroot}%{_sbindir}/opafmcmd
 ln -s /usr/lib/opa-fm/bin/fm_cmdall %{buildroot}%{_sbindir}/opafmcmdall
+mkdir -p %{buildroot}/%{_localstatedir}/usr/lib/opa-fm/
+
+cd stage.rpm
+cp -t %{buildroot}%{_mandir}/man8 %fm_mans
 
 %post
 %systemd_post opafm.service
@@ -109,9 +117,28 @@ ln -s /usr/lib/opa-fm/bin/fm_cmdall %{buildroot}%{_sbindir}/opafmcmdall
 %{_prefix}/lib/opa-fm/runtime/*
 %{_sbindir}/opafmcmd
 %{_sbindir}/opafmcmdall
+%{_localstatedir}/usr/lib/opa-fm/
+%{_mandir}/man8/*
 
 
 %changelog
+* Sun Jul 10 2016 Honggang Li <honli@redhat.com> - 10.1.0.0-145
+- Rebase to latest upstream release.
+- Related: bz1273151
+
+* Tue Jun 21 2016 Honggang Li <honli@redhat.com> - 10.0.1.0-4
+- Create private state dir.
+- Resolves: bz1348477
+
+* Thu Jun  2 2016 Honggang Li <honli@redhat.com> - 10.0.1.0-3
+- Requires libhfi1.
+- Remove executable permission bit of opafm.service.
+- Resolves: bz1341971
+
+* Thu May 26 2016 Honggang Li <honli@redhat.com> - 10.0.1.0-2
+- Rebase to upstream release 10.0.1.0.
+- Related: bz1273151
+
 * Mon Sep 28 2015 Honggang Li <honli@redhat.com> - 10.0.0.0-444
 - Update the N-V-R
 - Related: bz1262327
