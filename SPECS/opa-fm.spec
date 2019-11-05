@@ -1,26 +1,30 @@
 Name: opa-fm
 Epoch: 1
-Version: 10.7.0.0.145
-Release: 2%{?dist}
+Version: 10.9.2.2.1
+Release: 1%{?dist}
 Summary: Intel Omni-Path Fabric Management Software
 
 Group: System Environment/Daemons
 License: GPLv2 or BSD
-Url: https://github.com/01org/opa-fm
+Url: https://github.com/intel/opa-fm
 # tarball created by:
-# git clone https://github.com/01org/opa-fm.git
+# git clone https://github.com/intel/opa-fm.git
 # cd opa-fm
 # git archive --format=tar --prefix=opa-fm-%{version}/ \
-# d435129bef2eb1d9aaec0b68c7c36032d746dfef | xz > opa-fm-%{version}.tar.xz
+# 18110638b7a54e66b1b5ad702db6aad1f536fa55 | xz > opa-fm-%{version}.tar.xz
 Source0: %{name}-%{version}.tar.xz
 
 # bz1262327 needs Patch0002
 Patch0002: 0001-Fix-well-known-tempfile-issue-in-script.patch
 Patch0003: opafm-link-all-executables-with-pie.patch
+Patch0004: add-fPIC-flag.patch
 
 BuildRequires: openssl-devel, expat-devel
 BuildRequires: libibverbs-devel >= 1.2.0
 BuildRequires: libibumad-devel
+BuildRequires: zlib-devel
+BuildRequires: gcc
+BuildRequires: gcc-c++
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
@@ -36,6 +40,7 @@ Fabric Executive, and some fabric management tools.
 %setup -q
 %patch0002 -p1
 %patch0003 -p1
+%patch0004 -p1
 
 # Make it possible to override hardcoded compiler flags
 sed -i -r -e 's/(release_C(C)?OPT_Flags\s*)=/\1?=/' Makerules/Target.LINUX.GNU.*
@@ -46,7 +51,7 @@ export CXXFLAGS='%{optflags}'
 export release_COPT_Flags='%{optflags}'
 export release_CCOPT_Flags='%{optflags}'
 cd Esm
-./fmbuild
+OPA_FEATURE_SET= ./fmbuild $BUILD_ARGS
 
 %install
 BUILDDIR=%{_builddir} DESTDIR=%{buildroot} LIBDIR=%{_libdir} RPM_INS=n ./Esm/fm_install.sh
@@ -67,15 +72,22 @@ chmod a-x %{buildroot}/%{_prefix}/share/opa-fm/opafm_src.xml
 %doc Esm/README
 %{_unitdir}/opafm.service
 %config(noreplace) %{_sysconfdir}/opa-fm/opafm.xml
+%config(noreplace) %{_sysconfdir}/opa-fm/opafm_pp.xml
+%{_sysconfdir}/opa-fm
 %{_prefix}/lib/opa-fm/bin/*
 %{_prefix}/lib/opa-fm/runtime/*
 %{_prefix}/share/opa-fm/*
 %{_sbindir}/opafmcmd
 %{_sbindir}/opafmcmdall
+%{_sbindir}/opafmconfigpp
+%{_sbindir}/opafmvf
 %{_mandir}/man8/*
 
-
 %changelog
+* Tue Jun 11 2019 Honggang Li <honli@redhat.com> - 10.9.2.2.1-1
+- Rebase to upstream release 10.9.2.2.1
+- Resolves: bz1660617
+
 * Wed Sep 26 2018 Honggang Li <honli@redhat.com> - 10.7.0.0.145-2
 - Link all executables with '-pie'
 - Resovles: bz1624155
