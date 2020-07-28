@@ -1,7 +1,7 @@
 Name: opa-fm
 Epoch: 1
-Version: 10.10.0.0.444
-Release: 2%{?dist}
+Version: 10.10.1.0.35
+Release: 1%{?dist}
 Summary: Intel Omni-Path Fabric Management Software
 
 Group: System Environment/Daemons
@@ -11,7 +11,7 @@ Url: https://github.com/intel/opa-fm
 # git clone https://github.com/intel/opa-fm.git
 # cd opa-fm
 # git archive --format=tar --prefix=opa-fm-%{version}/ \
-# 939def4d214d4e0f4860990758be7058afe0f9bf | xz > opa-fm-%{version}.tar.xz
+# 317bb9f137735388b121b5fd6e7be28dde48b0a3 | xz > opa-fm-%{version}.tar.xz
 Source0: %{name}-%{version}.tar.xz
 
 # bz1262327 needs Patch0002
@@ -85,6 +85,10 @@ chmod a-x %{buildroot}/%{_prefix}/share/opa-fm/opafm_src.xml
 %{_mandir}/man8/*
 
 %changelog
+* Wed Apr 15 2020 Honggang Li <honli@redhat.com> - 10.10.1.0.35-1
+- Rebase to upstream release 10.10.1.0.35
+- Resolves:bz1739281
+
 * Tue Dec 03 2019 Honggang Li <honli@redhat.com> - 10.10.0.0.444-2
 - Override hard-coded CFLAGS for opafmvf
 - Resolves bz1778557
