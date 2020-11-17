@@ -1,6 +1,6 @@
 Name: opa-fm
 Epoch: 1
-Version: 10.10.1.0.35
+Version: 10.10.3.0.11
 Release: 1%{?dist}
 Summary: Intel Omni-Path Fabric Management Software
 
@@ -11,7 +11,7 @@ Url: https://github.com/intel/opa-fm
 # git clone https://github.com/intel/opa-fm.git
 # cd opa-fm
 # git archive --format=tar --prefix=opa-fm-%{version}/ \
-# 317bb9f137735388b121b5fd6e7be28dde48b0a3 | xz > opa-fm-%{version}.tar.xz
+# dd537b7574106838ad3957725d55717267b75767 | xz > opa-fm-%{version}.tar.xz
 Source0: %{name}-%{version}.tar.xz
 
 # bz1262327 needs Patch0002
@@ -85,6 +85,10 @@ chmod a-x %{buildroot}/%{_prefix}/share/opa-fm/opafm_src.xml
 %{_mandir}/man8/*
 
 %changelog
+* Thu Nov 12 2020 Honggang Li <honli@redhat.com> - 10.10.3.0.11-1
+- Rebase to upstream release 10.10.3.0.11
+- Resolves: bz1821735
+
 * Wed Apr 15 2020 Honggang Li <honli@redhat.com> - 10.10.1.0.35-1
 - Rebase to upstream release 10.10.1.0.35
 - Resolves:bz1739281
