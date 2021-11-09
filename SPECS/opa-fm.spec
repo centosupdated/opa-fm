@@ -1,17 +1,17 @@
 Name: opa-fm
 Epoch: 1
-Version: 10.10.3.0.11
+Version: 10.11.0.2.1
 Release: 1%{?dist}
 Summary: Intel Omni-Path Fabric Management Software
 
 Group: System Environment/Daemons
 License: GPLv2 or BSD
-Url: https://github.com/intel/opa-fm
+Url: https://github.com/cornelisnetworks/opa-fm.git
 # tarball created by:
-# git clone https://github.com/intel/opa-fm.git
+# git clone https://github.com/cornelisnetworks/opa-fm.git
 # cd opa-fm
 # git archive --format=tar --prefix=opa-fm-%{version}/ \
-# dd537b7574106838ad3957725d55717267b75767 | xz > opa-fm-%{version}.tar.xz
+# 5d1f7ee32920b1b429e2f7699762514af47d9717 | xz > opa-fm-%{version}.tar.xz
 Source0: %{name}-%{version}.tar.xz
 
 # bz1262327 needs Patch0002
@@ -85,6 +85,10 @@ chmod a-x %{buildroot}/%{_prefix}/share/opa-fm/opafm_src.xml
 %{_mandir}/man8/*
 
 %changelog
+* Tue May 25 2021 Honggang Li <honli@redhat.com> - 10.11.0.2.1-1
+- Rebase to upstream release 10.11.0.2.1
+- Resolves: bz1921701, bz1959990
+
 * Thu Nov 12 2020 Honggang Li <honli@redhat.com> - 10.10.3.0.11-1
 - Rebase to upstream release 10.10.3.0.11
 - Resolves: bz1821735
