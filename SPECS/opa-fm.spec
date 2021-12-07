@@ -1,7 +1,7 @@
 Name: opa-fm
 Epoch: 1
-Version: 10.11.0.1.2
-Release: 3%{?dist}
+Version: 10.11.0.2
+Release: 1%{?dist}
 Summary: Intel Omni-Path Fabric Management Software
 
 License: GPLv2 or BSD
@@ -10,7 +10,7 @@ Url: https://github.com/cornelisnetworks/opa-fm
 # git clone https://github.com/cornelisnetworks/opa-fm
 # cd opa-fm
 # git archive --format=tar --prefix=opa-fm-%{version}/ \
-# 2b9abffe1661d33bcf4e042e9594b182081ca3c4 | xz > opa-fm-%{version}.tar.xz
+# 5d1f7ee32920b1b429e2f7699762514af47d9717 | xz > opa-fm-%{version}.tar.xz
 Source0: %{name}-%{version}.tar.xz
 
 # bz1262327 needs Patch0002
@@ -82,6 +82,10 @@ chmod a-x %{buildroot}/%{_prefix}/share/opa-fm/opafm_src.xml
 %{_mandir}/man8/*
 
 %changelog
+* Tue Oct 19 2021 Honggang Li <honli@redhat.com> - 1:10.11.0.2-1
+- Rebase to upstream release 10.11.0.2
+- Resolves: rhbz2013070
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1:10.11.0.1.2-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
