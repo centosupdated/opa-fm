@@ -1,17 +1,20 @@
+# One of the steps this package's insane build system does is patching version
+# strings in built binaries (MakeTools/patch_version/patch_version.c).
+# The expected template of a version string (ICS_BUILD_VERSION from
+# CodeVersion/code_version.c) is not found in binaries that contain a
+# GetCodeVersion() call. I suspect LTO optimizes it away.
+# Disabling LTO made the build work.
+%global _lto_cflags %{nil}
+
 Name: opa-fm
 Epoch: 1
-Version: 10.11.0.2
+Version: 10.11.1.3.1
 Release: 1%{?dist}
 Summary: Intel Omni-Path Fabric Management Software
 
 License: GPLv2 or BSD
 Url: https://github.com/cornelisnetworks/opa-fm
-# tarball created by:
-# git clone https://github.com/cornelisnetworks/opa-fm
-# cd opa-fm
-# git archive --format=tar --prefix=opa-fm-%{version}/ \
-# 5d1f7ee32920b1b429e2f7699762514af47d9717 | xz > opa-fm-%{version}.tar.xz
-Source0: %{name}-%{version}.tar.xz
+Source0: https://github.com/cornelisnetworks/opa-fm/archive/refs/tags/v%{version}.tar.gz
 
 # bz1262327 needs Patch0002
 Patch0002: 0001-Fix-well-known-tempfile-issue-in-script.patch
@@ -82,6 +85,10 @@ chmod a-x %{buildroot}/%{_prefix}/share/opa-fm/opafm_src.xml
 %{_mandir}/man8/*
 
 %changelog
+* Wed Aug 03 2022 Michal Schmidt <mschmidt@redhat.com> - 10.11.1.3.1-1
+- Update to upstream release 10.11.1.3.1
+- Resolves: rhbz#2049171
+
 * Tue Oct 19 2021 Honggang Li <honli@redhat.com> - 1:10.11.0.2-1
 - Rebase to upstream release 10.11.0.2
 - Resolves: rhbz2013070
