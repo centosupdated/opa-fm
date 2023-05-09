@@ -8,7 +8,7 @@
 
 Name: opa-fm
 Epoch: 1
-Version: 10.11.1.3.1
+Version: 10.11.2.0.3
 Release: 1%{?dist}
 Summary: Intel Omni-Path Fabric Management Software
 
@@ -85,6 +85,10 @@ chmod a-x %{buildroot}/%{_prefix}/share/opa-fm/opafm_src.xml
 %{_mandir}/man8/*
 
 %changelog
+* Thu Feb 02 2023 Michal Schmidt <mschmidt@redhat.com> - 10.11.2.0.3-1
+- Update to upstream release 10.11.2.0.3
+- Resolves: rhbz#2111129
+
 * Wed Aug 03 2022 Michal Schmidt <mschmidt@redhat.com> - 10.11.1.3.1-1
 - Update to upstream release 10.11.1.3.1
 - Resolves: rhbz#2049171
